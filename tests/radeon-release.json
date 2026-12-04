@@ -1,0 +1,414 @@
+{
+  "godot": "Godot 4.7.2 stable ed1daf0bf",
+  "device": "AMD Ryzen 9 9950X3D integrated Radeon (2 CUs), Vulkan 1.3.302",
+  "method": "Three balanced rounds. Native 1080p free-play marsh. Each launch used 180 warm-up and 360 measured frames. Whole-frame percentiles are medians of the three per-run percentiles. Overlapping Godot jobs explicitly selecting the same adapter were detected by process sampling, and those runs were discarded.",
+  "wall_ms": {
+    "terrain_probe": {
+      "p50": 42.518,
+      "p95": 43.178,
+      "p99": 43.404
+    },
+    "core": {
+      "p50": 44.032,
+      "p95": 44.554,
+      "p99": 45.44
+    },
+    "active": {
+      "p50": 44.205,
+      "p95": 44.877,
+      "p99": 51.29
+    }
+  },
+  "portable_increment_ms": 1.514,
+  "runs": [
+    {
+      "contact_frame_cpu_ms": {},
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 0,
+      "mode": "terrain_probe",
+      "optics_gpu_ms": {},
+      "panorama_lighting": true,
+      "physics_cpu_ms": {},
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {},
+      "tiles_uploaded": 0,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 42.2480010986328,
+        "p95": 44.7529983520508,
+        "p99": 45.7729988098145
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 42.589,
+        "p95": 45.108,
+        "p99": 46.265
+      },
+      "round": 1.0
+    },
+    {
+      "contact_frame_cpu_ms": {
+        "n": 18,
+        "p50": 0.594,
+        "p95": 0.906,
+        "p99": 0.906
+      },
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 0,
+      "mode": "core",
+      "optics_gpu_ms": {
+        "n": 359,
+        "p50": 0.05172,
+        "p95": 0.05992,
+        "p99": 0.06464
+      },
+      "panorama_lighting": true,
+      "physics_cpu_ms": {
+        "n": 360,
+        "p50": 0.04,
+        "p95": 0.45,
+        "p99": 0.731
+      },
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {
+        "n": 359,
+        "p50": 0.01228,
+        "p95": 0.01728,
+        "p99": 0.03152
+      },
+      "tiles_uploaded": 66,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 43.617000579834,
+        "p95": 44.3349990844727,
+        "p99": 44.9459991455078
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 44.061,
+        "p95": 44.781,
+        "p99": 45.44
+      },
+      "round": 1.0
+    },
+    {
+      "contact_frame_cpu_ms": {
+        "n": 18,
+        "p50": 0.555,
+        "p95": 0.948,
+        "p99": 0.948
+      },
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 13,
+      "mode": "active",
+      "optics_gpu_ms": {
+        "n": 359,
+        "p50": 0.05172,
+        "p95": 0.06088,
+        "p99": 0.07496
+      },
+      "panorama_lighting": true,
+      "physics_cpu_ms": {
+        "n": 360,
+        "p50": 0.042,
+        "p95": 0.433,
+        "p99": 0.716
+      },
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {
+        "n": 359,
+        "p50": 0.01244,
+        "p95": 0.01996,
+        "p99": 0.02984
+      },
+      "tiles_uploaded": 66,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 43.8709983825684,
+        "p95": 45.4780006408691,
+        "p99": 46.4930000305176
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 44.342,
+        "p95": 47.232,
+        "p99": 51.538
+      },
+      "round": 1.0
+    },
+    {
+      "contact_frame_cpu_ms": {
+        "n": 18,
+        "p50": 0.598,
+        "p95": 0.925,
+        "p99": 0.925
+      },
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 0,
+      "mode": "core",
+      "optics_gpu_ms": {
+        "n": 359,
+        "p50": 0.05164,
+        "p95": 0.05944,
+        "p99": 0.06248
+      },
+      "panorama_lighting": true,
+      "physics_cpu_ms": {
+        "n": 360,
+        "p50": 0.034,
+        "p95": 0.443,
+        "p99": 0.769
+      },
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {
+        "n": 359,
+        "p50": 0.0124,
+        "p95": 0.01668,
+        "p99": 0.02912
+      },
+      "tiles_uploaded": 66,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 43.5830001831055,
+        "p95": 43.9970016479492,
+        "p99": 45.7540016174316
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 44.032,
+        "p95": 44.554,
+        "p99": 46.31
+      },
+      "round": 2.0
+    },
+    {
+      "contact_frame_cpu_ms": {
+        "n": 18,
+        "p50": 0.635,
+        "p95": 0.846,
+        "p99": 0.846
+      },
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 13,
+      "mode": "active",
+      "optics_gpu_ms": {
+        "n": 359,
+        "p50": 0.05148,
+        "p95": 0.05948,
+        "p99": 0.06336
+      },
+      "panorama_lighting": true,
+      "physics_cpu_ms": {
+        "n": 360,
+        "p50": 0.031,
+        "p95": 0.444,
+        "p99": 0.751
+      },
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {
+        "n": 359,
+        "p50": 0.01236,
+        "p95": 0.01712,
+        "p99": 0.02332
+      },
+      "tiles_uploaded": 66,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 43.7550010681152,
+        "p95": 43.9620018005371,
+        "p99": 44.2120018005371
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 44.205,
+        "p95": 44.73,
+        "p99": 51.198
+      },
+      "round": 2.0
+    },
+    {
+      "contact_frame_cpu_ms": {},
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 0,
+      "mode": "terrain_probe",
+      "optics_gpu_ms": {},
+      "panorama_lighting": true,
+      "physics_cpu_ms": {},
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {},
+      "tiles_uploaded": 0,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 42.1419982910156,
+        "p95": 42.6879997253418,
+        "p99": 43.0019989013672
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 42.518,
+        "p95": 43.178,
+        "p99": 43.404
+      },
+      "round": 2.0
+    },
+    {
+      "contact_frame_cpu_ms": {
+        "n": 18,
+        "p50": 0.626,
+        "p95": 0.945,
+        "p99": 0.945
+      },
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 13,
+      "mode": "active",
+      "optics_gpu_ms": {
+        "n": 359,
+        "p50": 0.05144,
+        "p95": 0.0594,
+        "p99": 0.06136
+      },
+      "panorama_lighting": true,
+      "physics_cpu_ms": {
+        "n": 360,
+        "p50": 0.031,
+        "p95": 0.451,
+        "p99": 0.685
+      },
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {
+        "n": 359,
+        "p50": 0.0122,
+        "p95": 0.01652,
+        "p99": 0.02304
+      },
+      "tiles_uploaded": 66,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 43.7439994812012,
+        "p95": 44.0139999389648,
+        "p99": 44.3680000305176
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 44.197,
+        "p95": 44.877,
+        "p99": 51.29
+      },
+      "round": 3.0
+    },
+    {
+      "contact_frame_cpu_ms": {},
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 0,
+      "mode": "terrain_probe",
+      "optics_gpu_ms": {},
+      "panorama_lighting": true,
+      "physics_cpu_ms": {},
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {},
+      "tiles_uploaded": 0,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 42.1310005187988,
+        "p95": 42.5999984741211,
+        "p99": 42.9029998779297
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 42.501,
+        "p95": 43.037,
+        "p99": 43.361
+      },
+      "round": 3.0
+    },
+    {
+      "contact_frame_cpu_ms": {
+        "n": 18,
+        "p50": 0.534,
+        "p95": 0.879,
+        "p99": 0.879
+      },
+      "draw_calls": 75,
+      "economy_surface": true,
+      "frame_sequence": false,
+      "grid": 64,
+      "mirror_refreshes": 0,
+      "mode": "core",
+      "optics_gpu_ms": {
+        "n": 359,
+        "p50": 0.05148,
+        "p95": 0.05932,
+        "p99": 0.06008
+      },
+      "panorama_lighting": true,
+      "physics_cpu_ms": {
+        "n": 360,
+        "p50": 0.032,
+        "p95": 0.448,
+        "p99": 0.577
+      },
+      "resolution": "(1920, 1080)",
+      "samples": 360,
+      "solver_gpu_ms": {
+        "n": 359,
+        "p50": 0.01216,
+        "p95": 0.0168,
+        "p99": 0.02304
+      },
+      "tiles_uploaded": 66,
+      "viewport_gpu_ms": {
+        "n": 360,
+        "p50": 43.5639991760254,
+        "p95": 43.7550010681152,
+        "p99": 43.8870010375977
+      },
+      "wall_ms": {
+        "n": 360,
+        "p50": 44.01,
+        "p95": 44.22,
+        "p99": 44.346
+      },
+      "round": 3.0
+    }
+  ],
+  "frame_pair": {
+    "view": 1,
+    "frame": 160,
+    "fixed_fps": 60,
+    "method": "Native 1920x1080 Godot captures on the integrated Radeon, with the same camera, forest and contact sequence. Frame timings come from separate uncapped launches.",
+    "before_png_sha256": "1c9a459064b54daf9b68093c8602a934c813ecd5a1fbe238181f7331db7c55b3",
+    "release_png_sha256": "c8e37919ed9e83a43c2ef875dbaf7adf54274adc5aa77b7c75eea967ff42769d"
+  }
+}

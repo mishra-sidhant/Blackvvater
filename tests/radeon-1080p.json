@@ -1,0 +1,1149 @@
+{
+  "local_dates": [
+    "2026-12-04",
+    "2026-12-05"
+  ],
+  "godot": "4.7.2 stable ed1daf0bf",
+  "renderer": "Forward+ Vulkan 1.3.302",
+  "hardware": "AMD Ryzen 9 9950X3D integrated Radeon (2 CUs), Windows driver 32.0.13018.6",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "measurement": "Uncapped wall frame intervals with a real offscreen-positioned window and native-resolution always-rendering viewport, TAA, same dressing, lights, depth of field, camera path and input. 90 simulation/render warm-up frames, then 90 render-only frames, then 360 measured frames. No display presentation, capture readbacks, initial imports or shader/probe startup in timed samples.",
+  "workload": "Live modes advance one fixed 1/60 s step per rendered frame, press one boot every 20 frames, splash every 30. 512² soil, 64² water. Planar reflections in active, host sky reflections only in core. Whole-frame intervals include CPU and GPU work and queued mirror redraws.",
+  "controls": {
+    "old terrain": "64-division conventional static terrain, original Godot lighting and simple lit soil/water.",
+    "new terrain_probe": "64-division static terrain, same prefiltered sky, GGX direct lighting, simple lit soil/water and forest as the new interactive patch.",
+    "new terrain": "Conventional lighting control re-run in the new project where available."
+  },
+  "aggregation": "Median of per-run percentiles, three independent 360-frame launches per principal mode. Increment is the difference of the two median-of-run-median wall times. The p95 and p99 columns refer to whole-frame distributions. Per-run statistics are below.",
+  "mode_order": {
+    "first": [
+      "old terrain",
+      "old core",
+      "old active"
+    ],
+    "a-old": [
+      "old terrain",
+      "old core",
+      "old active"
+    ],
+    "b-old": [
+      "old active",
+      "old core",
+      "old terrain"
+    ],
+    "b-new": [
+      "new active",
+      "new core",
+      "new terrain_probe",
+      "new terrain"
+    ],
+    "c-new": [
+      "new core",
+      "new terrain_probe",
+      "new active"
+    ],
+    "d-new": [
+      "new terrain",
+      "new terrain_probe",
+      "new core",
+      "new active"
+    ]
+  },
+  "frame_pair": {
+    "method": "View 1, measured-loop frame 160 in a separate fixed-60-Hz 160-frame run. Inputs, shot, seed and native 1920x1080 resolution match. No color editing.",
+    "before_png_sha256": "1c9a459064b54daf9b68093c8602a934c813ecd5a1fbe238181f7331db7c55b3",
+    "after_png_sha256": "707bb7dd635b0e7484518ffd77d12fc9aa5efb095932f29aac0e268f709917aa"
+  },
+  "summary": {
+    "old": {
+      "terrain": {
+        "wall_ms": {
+          "p50": 45.805,
+          "p95": 47.746,
+          "p99": 48.106
+        },
+        "viewport_gpu_ms": {
+          "p50": 45.451,
+          "p95": 47.357,
+          "p99": 47.576
+        },
+        "mirror_refreshes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "core": {
+        "wall_ms": {
+          "p50": 54.832,
+          "p95": 57.276,
+          "p99": 57.882
+        },
+        "viewport_gpu_ms": {
+          "p50": 54.41,
+          "p95": 56.889,
+          "p99": 57.341
+        },
+        "solver_gpu_ms": {
+          "p50": 0.0124,
+          "p95": 0.0168,
+          "p99": 0.02512
+        },
+        "physics_cpu_ms": {
+          "p50": 0.033,
+          "p95": 0.449,
+          "p99": 0.81
+        },
+        "contact_frame_cpu_ms": {
+          "p50": 0.666,
+          "p95": 0.888,
+          "p99": 0.888
+        },
+        "mirror_refreshes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "active": {
+        "wall_ms": {
+          "p50": 55.618,
+          "p95": 62.938,
+          "p99": 64.732
+        },
+        "viewport_gpu_ms": {
+          "p50": 54.93,
+          "p95": 57.485,
+          "p99": 59.333
+        },
+        "solver_gpu_ms": {
+          "p50": 0.01236,
+          "p95": 0.01804,
+          "p99": 0.0324
+        },
+        "physics_cpu_ms": {
+          "p50": 0.022,
+          "p95": 0.431,
+          "p99": 0.788
+        },
+        "contact_frame_cpu_ms": {
+          "p50": 0.665,
+          "p95": 0.927,
+          "p99": 0.927
+        },
+        "mirror_refreshes": [
+          61,
+          61,
+          61
+        ]
+      }
+    },
+    "new": {
+      "terrain": {
+        "wall_ms": {
+          "p50": 46.3805,
+          "p95": 49.0955,
+          "p99": 50.5365
+        },
+        "viewport_gpu_ms": {
+          "p50": 46.0195,
+          "p95": 48.6615,
+          "p99": 50.175
+        },
+        "mirror_refreshes": [
+          0,
+          0
+        ]
+      },
+      "terrain_probe": {
+        "wall_ms": {
+          "p50": 42.586,
+          "p95": 43.282,
+          "p99": 44.306
+        },
+        "viewport_gpu_ms": {
+          "p50": 42.214,
+          "p95": 42.864,
+          "p99": 43.699
+        },
+        "mirror_refreshes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "core": {
+        "wall_ms": {
+          "p50": 44.082,
+          "p95": 45.549,
+          "p99": 46.509
+        },
+        "viewport_gpu_ms": {
+          "p50": 43.641,
+          "p95": 44.993,
+          "p99": 46.038
+        },
+        "solver_gpu_ms": {
+          "p50": 0.0124,
+          "p95": 0.0182,
+          "p99": 0.0264
+        },
+        "optics_gpu_ms": {
+          "p50": 0.05184,
+          "p95": 0.06,
+          "p99": 0.06732
+        },
+        "physics_cpu_ms": {
+          "p50": 0.04,
+          "p95": 0.45,
+          "p99": 0.85
+        },
+        "contact_frame_cpu_ms": {
+          "p50": 0.645,
+          "p95": 1.046,
+          "p99": 1.046
+        },
+        "mirror_refreshes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "active": {
+        "wall_ms": {
+          "p50": 44.333,
+          "p95": 46.409,
+          "p99": 51.557
+        },
+        "viewport_gpu_ms": {
+          "p50": 43.908,
+          "p95": 45.403,
+          "p99": 46.032
+        },
+        "solver_gpu_ms": {
+          "p50": 0.01252,
+          "p95": 0.02096,
+          "p99": 0.03656
+        },
+        "optics_gpu_ms": {
+          "p50": 0.0518,
+          "p95": 0.06004,
+          "p99": 0.06616
+        },
+        "physics_cpu_ms": {
+          "p50": 0.053,
+          "p95": 0.455,
+          "p99": 0.69
+        },
+        "contact_frame_cpu_ms": {
+          "p50": 0.627,
+          "p95": 0.997,
+          "p99": 0.997
+        },
+        "mirror_refreshes": [
+          13,
+          13,
+          13
+        ]
+      }
+    },
+    "increment_ms": {
+      "old_portable_over_conventional": 9.027,
+      "new_portable_over_matched_lighting": 1.496,
+      "new_showcase_over_matched_lighting": 1.747
+    }
+  },
+  "runs": {
+    "old": {
+      "first": {
+        "terrain": {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 45.5120010375977,
+            "p95": 47.3569984436035,
+            "p99": 47.576000213623
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 45.915,
+            "p95": 47.746,
+            "p99": 48.106
+          }
+        },
+        "core": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.531,
+            "p95": 0.813,
+            "p99": 0.813
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.033,
+            "p95": 0.449,
+            "p99": 0.688
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.0124,
+            "p95": 0.0168,
+            "p99": 0.02344
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 54.3349990844727,
+            "p95": 56.6479988098145,
+            "p99": 56.9480018615723
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 54.757,
+            "p95": 57.104,
+            "p99": 57.387
+          }
+        },
+        "active": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.588,
+            "p95": 0.927,
+            "p99": 0.927
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 61,
+          "mode": "active",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.031,
+            "p95": 0.394,
+            "p99": 0.788
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.0122,
+            "p95": 0.01696,
+            "p99": 0.02308
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 54.7080001831055,
+            "p95": 57.2439994812012,
+            "p99": 57.4930000305176
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 55.194,
+            "p95": 62.938,
+            "p99": 65.007
+          }
+        }
+      },
+      "a-old": {
+        "terrain": {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 45.3619995117188,
+            "p95": 47.3089981079102,
+            "p99": 47.4140014648438
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 45.752,
+            "p95": 47.7,
+            "p99": 47.809
+          }
+        },
+        "core": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.666,
+            "p95": 1.156,
+            "p99": 1.156
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.036,
+            "p95": 0.441,
+            "p99": 0.899
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01228,
+            "p95": 0.01668,
+            "p99": 0.02512
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 54.4099998474121,
+            "p95": 56.8889999389648,
+            "p99": 57.3409996032715
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 54.832,
+            "p95": 57.276,
+            "p99": 57.882
+          }
+        },
+        "active": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.695,
+            "p95": 0.86,
+            "p99": 0.86
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 61,
+          "mode": "active",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.022,
+            "p95": 0.438,
+            "p99": 0.763
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01236,
+            "p95": 0.01856,
+            "p99": 0.0324
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 54.9300003051758,
+            "p95": 57.4850006103516,
+            "p99": 59.3330001831055
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 55.618,
+            "p95": 62.912,
+            "p99": 64.483
+          }
+        }
+      },
+      "b-old": {
+        "terrain": {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 45.451000213623,
+            "p95": 47.3849983215332,
+            "p99": 47.9599990844727
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 45.805,
+            "p95": 47.774,
+            "p99": 48.321
+          }
+        },
+        "core": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.708,
+            "p95": 0.888,
+            "p99": 0.888
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.024,
+            "p95": 0.457,
+            "p99": 0.81
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01244,
+            "p95": 0.01824,
+            "p99": 0.03048
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 54.6529998779297,
+            "p95": 57.1479988098145,
+            "p99": 58.2900009155273
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 55.079,
+            "p95": 57.589,
+            "p99": 58.705
+          }
+        },
+        "active": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.665,
+            "p95": 1.177,
+            "p99": 1.177
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 61,
+          "mode": "active",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.022,
+            "p95": 0.431,
+            "p99": 0.798
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01244,
+            "p95": 0.01804,
+            "p99": 0.0334
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 55.0709991455078,
+            "p95": 57.9459991455078,
+            "p99": 61.5
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 55.834,
+            "p95": 63.189,
+            "p99": 64.732
+          }
+        }
+      }
+    },
+    "new": {
+      "b-new": {
+        "terrain_probe": {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain_probe",
+          "optics_gpu_ms": {},
+          "panorama_lighting": true,
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 42.2709999084473,
+            "p95": 43.2890014648438,
+            "p99": 44.4819984436035
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 42.611,
+            "p95": 43.699,
+            "p99": 44.818
+          }
+        },
+        "core": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.734,
+            "p95": 1.052,
+            "p99": 1.052
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "optics_gpu_ms": {
+            "n": 359,
+            "p50": 0.05204,
+            "p95": 0.06132,
+            "p99": 0.07896
+          },
+          "panorama_lighting": true,
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.04,
+            "p95": 0.456,
+            "p99": 0.875
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.0124,
+            "p95": 0.01924,
+            "p99": 0.02952
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 43.890998840332,
+            "p95": 45.8320007324219,
+            "p99": 48.3740005493164
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 44.325,
+            "p95": 46.281,
+            "p99": 48.864
+          }
+        },
+        "active": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.627,
+            "p95": 0.997,
+            "p99": 0.997
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 13,
+          "mode": "active",
+          "optics_gpu_ms": {
+            "n": 359,
+            "p50": 0.0518,
+            "p95": 0.06004,
+            "p99": 0.06616
+          },
+          "panorama_lighting": true,
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.032,
+            "p95": 0.399,
+            "p99": 0.69
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01236,
+            "p95": 0.02096,
+            "p99": 0.03676
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 43.9080009460449,
+            "p95": 45.4570007324219,
+            "p99": 47.1319999694824
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 44.333,
+            "p95": 47.402,
+            "p99": 51.557
+          }
+        },
+        "terrain": {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "optics_gpu_ms": {},
+          "panorama_lighting": false,
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 46.4609985351563,
+            "p95": 49.7159996032715,
+            "p99": 51.4070014953613
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 46.818,
+            "p95": 50.147,
+            "p99": 51.802
+          }
+        }
+      },
+      "c-new": {
+        "terrain_probe": {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain_probe",
+          "optics_gpu_ms": {},
+          "panorama_lighting": true,
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 42.2140007019043,
+            "p95": 42.8639984130859,
+            "p99": 43.6990013122559
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 42.586,
+            "p95": 43.282,
+            "p99": 44.306
+          }
+        },
+        "core": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.644,
+            "p95": 1.046,
+            "p99": 1.046
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "optics_gpu_ms": {
+            "n": 359,
+            "p50": 0.05144,
+            "p95": 0.05912,
+            "p99": 0.06252
+          },
+          "panorama_lighting": true,
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.032,
+            "p95": 0.4,
+            "p99": 0.85
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.0124,
+            "p95": 0.01672,
+            "p99": 0.02416
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 43.6380004882813,
+            "p95": 44.3709983825684,
+            "p99": 46.0379981994629
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 44.057,
+            "p95": 44.809,
+            "p99": 46.509
+          }
+        },
+        "active": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.632,
+            "p95": 1.043,
+            "p99": 1.043
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 13,
+          "mode": "active",
+          "optics_gpu_ms": {
+            "n": 359,
+            "p50": 0.05176,
+            "p95": 0.05964,
+            "p99": 0.06472
+          },
+          "panorama_lighting": true,
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.053,
+            "p95": 0.478,
+            "p99": 0.779
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01252,
+            "p95": 0.01724,
+            "p99": 0.02428
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 43.8059997558594,
+            "p95": 44.423999786377,
+            "p99": 46.0320014953613
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 44.244,
+            "p95": 46.305,
+            "p99": 51.384
+          }
+        }
+      },
+      "d-new": {
+        "terrain_probe": {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain_probe",
+          "optics_gpu_ms": {},
+          "panorama_lighting": true,
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 42.1699981689453,
+            "p95": 42.8540000915527,
+            "p99": 43.3680000305176
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 42.507,
+            "p95": 43.235,
+            "p99": 43.744
+          }
+        },
+        "core": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.645,
+            "p95": 1.006,
+            "p99": 1.006
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "optics_gpu_ms": {
+            "n": 359,
+            "p50": 0.05184,
+            "p95": 0.06,
+            "p99": 0.06732
+          },
+          "panorama_lighting": true,
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.048,
+            "p95": 0.45,
+            "p99": 0.775
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01236,
+            "p95": 0.0182,
+            "p99": 0.0264
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 43.640998840332,
+            "p95": 44.9930000305176,
+            "p99": 45.7120018005371
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 44.082,
+            "p95": 45.549,
+            "p99": 46.261
+          }
+        },
+        "active": {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.547,
+            "p95": 0.73,
+            "p99": 0.73
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 13,
+          "mode": "active",
+          "optics_gpu_ms": {
+            "n": 359,
+            "p50": 0.05192,
+            "p95": 0.0612,
+            "p99": 0.09692
+          },
+          "panorama_lighting": true,
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.06,
+            "p95": 0.455,
+            "p99": 0.613
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.0126,
+            "p95": 0.02204,
+            "p99": 0.03656
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 44.6389999389648,
+            "p95": 45.4029998779297,
+            "p99": 45.8650016784668
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 45.13,
+            "p95": 46.409,
+            "p99": 52.709
+          }
+        },
+        "terrain": {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "frame_sequence": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "optics_gpu_ms": {},
+          "panorama_lighting": false,
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 45.5779991149902,
+            "p95": 47.6069984436035,
+            "p99": 48.943000793457
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 45.943,
+            "p95": 48.044,
+            "p99": 49.271
+          }
+        }
+      }
+    }
+  },
+  "general_engine_lighting_control": {
+    "contact_frame_cpu_ms": {
+      "n": 18,
+      "p50": 0.646,
+      "p95": 0.862,
+      "p99": 0.862
+    },
+    "draw_calls": 75,
+    "economy_surface": true,
+    "frame_sequence": false,
+    "grid": 64,
+    "mirror_refreshes": 0,
+    "mode": "core",
+    "optics_gpu_ms": {
+      "n": 359,
+      "p50": 0.05164,
+      "p95": 0.05996,
+      "p99": 0.0674
+    },
+    "panorama_lighting": false,
+    "physics_cpu_ms": {
+      "n": 360,
+      "p50": 0.04,
+      "p95": 0.465,
+      "p99": 0.743
+    },
+    "resolution": "(1920, 1080)",
+    "samples": 360,
+    "solver_gpu_ms": {
+      "n": 359,
+      "p50": 0.01248,
+      "p95": 0.01684,
+      "p99": 0.02868
+    },
+    "tiles_uploaded": 66,
+    "viewport_gpu_ms": {
+      "n": 360,
+      "p50": 48.2519989013672,
+      "p95": 50.0730018615723,
+      "p99": 51.1279983520508
+    },
+    "wall_ms": {
+      "n": 360,
+      "p50": 48.699,
+      "p95": 50.535,
+      "p99": 51.702
+    }
+  },
+  "visual_review": {
+    "model": "claude-fable-5-2",
+    "effort": "max",
+    "captures": [
+      "before",
+      "after"
+    ],
+    "response": "**Ranking: Frame 2 > Frame 1.**\n\n- **Pool reflection (right half):** Frame 1 shatters into stair-stepped white shards and smeared streaks, and the trunks lose continuity. Frame 2 keeps the trunks and log silhouette coherent, with gentle ripple wobble and one readable ring at right-centre.\n- **Shoreline:** Frame 2 has a crisper waterline with a thin bright rim along the lower-left edge, where Frame 1's edge is mushier. The central mud islands merge slightly in Frame 2.\n- **Wet clay:** Frame 2 is warmer and rougher away from the water, and glossy only near the edge. Frame 1 has an even grey sheen across the whole bank, which reads as plastic.\n- **Rut/footprint normals (left bank, mid-height):** These are flatter in Frame 2; Frame 1's depressions had darker, deeper relief.\n- **Glints and duckweed:** The bottom-centre sun glint is preserved but slightly larger and closer to clipping. Duckweed specks near the central islands are unchanged and sparse. No new tiling or geometry artifacts are visible.\n\n**Correction:** Restore normal strength on the left-bank ruts to Frame 1's depth, keeping Frame 2's roughness gradient."
+  },
+  "material_trials": [
+    {
+      "configuration": "Lower triangle count with the original material.",
+      "samples": 360,
+      "wall_ms": {
+        "n": 360,
+        "p50": 52.086,
+        "p95": 54.542,
+        "p99": 56.246
+      }
+    },
+    {
+      "configuration": "Single packed scan per unmixed material and vertex water normals. The right pool showed visible facets.",
+      "samples": 360,
+      "wall_ms": {
+        "n": 360,
+        "p50": 50.462,
+        "p95": 53.074,
+        "p99": 67.121
+      }
+    },
+    {
+      "configuration": "Cached continuous water and substrate normals with native pixel lighting.",
+      "samples": 360,
+      "wall_ms": {
+        "n": 360,
+        "p50": 49.451,
+        "p95": 50.639,
+        "p99": 51.702
+      }
+    },
+    {
+      "configuration": "Cached fields and baked rest geometry with native pixel lighting.",
+      "samples": 360,
+      "wall_ms": {
+        "n": 360,
+        "p50": 48.836,
+        "p95": 49.559,
+        "p99": 50.741
+      }
+    },
+    {
+      "configuration": "Vertex-lit diagnostic. Triangular sun hotspots and loss of clay gloss ruled it out.",
+      "samples": 360,
+      "wall_ms": {
+        "n": 360,
+        "p50": 46.416,
+        "p95": 50.702,
+        "p99": 55.863
+      }
+    },
+    {
+      "configuration": "Roughness-filtered panorama, irradiance sampled at vertices, native per-pixel direct light and shadows.",
+      "samples": 360,
+      "wall_ms": {
+        "n": 360,
+        "p50": 44.132,
+        "p95": 45.643,
+        "p99": 47.219
+      }
+    },
+    {
+      "configuration": "Analytic per-vertex texture LOD trial. Slower than the retained gradient sampler.",
+      "samples": 360,
+      "wall_ms": {
+        "n": 360,
+        "p50": 45.866,
+        "p95": 47.376,
+        "p99": 48.745
+      }
+    }
+  ]
+}

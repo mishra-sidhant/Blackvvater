@@ -1,0 +1,743 @@
+{
+  "date": "2026-12-04",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "renderer": "Forward+ Vulkan on Windows",
+  "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+  "method": {
+    "timing": "Uncapped wall-clock intervals between completed draw frames. GPU render time measured on a dedicated always-rendering viewport. Percentiles use the nearest upper sample.",
+    "render": "16:9, TAA, same moving camera, lighting, postprocessing, shore and forest. Each run checks distinct initial and final full-resolution images.",
+    "warmup": "90 simulated frames followed by 90 render frames before measurements.",
+    "physics": "Active modes explicitly advance one 1/60 s step for every measured render frame, press a boot every 20 frames and add a splash every 30 frames.",
+    "terrain": "Conventional static 64x64 near mesh, base terrain height, simple illuminated ground/water shading, no contact updates.",
+    "plain": "Same dense near geometry and initial displacement as the corresponding portable patch, simple illuminated ground/water shading. Simulation and showcase reflection are frozen.",
+    "core": "Portable material, live soil and water, host environment reflections.",
+    "frozen": "Showcase material, moving reflected view, settled initial display with simulation disabled.",
+    "active": "Showcase material, moving reflected view, active soil and water.",
+    "economy_surface": "160 near divisions, screen derivatives for slopes, isotropic filtering, selective ground texture samples. Full uses 384 near divisions, finite differences and anisotropic filtering.",
+    "excluded": "Editor, startup, shader compilation, display presentation, dynamic collider rebuilds and optional buoyancy readbacks.",
+    "units": "All timing objects are in milliseconds. n is number of samples. The two 1080p run numbers identify paired repetitions. 720p and the single full Radeon calibration are exploratory single runs."
+  },
+  "devices": {
+    "NVIDIA GeForce RTX 5070 Ti": {
+      "type": "discrete",
+      "windows_driver": "32.0.16.2140",
+      "vulkan": "1.4.357",
+      "runs": [
+        {
+          "contact_frame_cpu_ms": {
+            "n": 120,
+            "p50": 0.527,
+            "p95": 0.573,
+            "p99": 0.764
+          },
+          "draw_calls": 89,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 400,
+          "mode": "active",
+          "physics_cpu_ms": {
+            "n": 2400,
+            "p50": 0.013,
+            "p95": 0.382,
+            "p99": 0.554
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {
+            "n": 2399,
+            "p50": 0.002496,
+            "p95": 0.017152,
+            "p99": 0.02944
+          },
+          "tiles_uploaded": 471,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.25800001621246,
+            "p95": 1.54100000858307,
+            "p99": 1.84300005435944
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.286,
+            "p95": 1.674,
+            "p99": 1.896
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {
+            "n": 120,
+            "p50": 0.525,
+            "p95": 0.577,
+            "p99": 0.898
+          },
+          "draw_calls": 89,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 400,
+          "mode": "active",
+          "physics_cpu_ms": {
+            "n": 2400,
+            "p50": 0.014,
+            "p95": 0.385,
+            "p99": 0.552
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {
+            "n": 2399,
+            "p50": 0.002496,
+            "p95": 0.01776,
+            "p99": 0.029728
+          },
+          "tiles_uploaded": 471,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.25800001621246,
+            "p95": 1.54200005531311,
+            "p99": 1.84300005435944
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.287,
+            "p95": 1.689,
+            "p99": 1.889
+          },
+          "run": 2
+        },
+        {
+          "contact_frame_cpu_ms": {
+            "n": 120,
+            "p50": 0.516,
+            "p95": 0.693,
+            "p99": 0.855
+          },
+          "draw_calls": 74,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 2400,
+            "p50": 0.014,
+            "p95": 0.378,
+            "p99": 0.551
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {
+            "n": 2399,
+            "p50": 0.002496,
+            "p95": 0.017504,
+            "p99": 0.029344
+          },
+          "tiles_uploaded": 471,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.25499999523163,
+            "p95": 1.60899996757507,
+            "p99": 1.86300003528595
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.283,
+            "p95": 1.638,
+            "p99": 1.884
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {
+            "n": 120,
+            "p50": 0.508,
+            "p95": 0.571,
+            "p99": 1.022
+          },
+          "draw_calls": 74,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 2400,
+            "p50": 0.014,
+            "p95": 0.384,
+            "p99": 0.549
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {
+            "n": 2399,
+            "p50": 0.002496,
+            "p95": 0.017088,
+            "p99": 0.029312
+          },
+          "tiles_uploaded": 471,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.25300002098084,
+            "p95": 1.55599999427795,
+            "p99": 1.83000004291534
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.279,
+            "p95": 1.588,
+            "p99": 1.855
+          },
+          "run": 2
+        },
+        {
+          "contact_frame_cpu_ms": {
+            "n": 120,
+            "p50": 0.506,
+            "p95": 0.553,
+            "p99": 0.979
+          },
+          "draw_calls": 74,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 2400,
+            "p50": 0.014,
+            "p95": 0.372,
+            "p99": 0.532
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {
+            "n": 2399,
+            "p50": 0.002464,
+            "p95": 0.01376,
+            "p99": 0.026176
+          },
+          "tiles_uploaded": 471,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.09500002861023,
+            "p95": 1.42700004577637,
+            "p99": 1.68400001525879
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.121,
+            "p95": 1.455,
+            "p99": 1.706
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 89,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 400,
+          "mode": "frozen",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.25999999046326,
+            "p95": 1.5460000038147,
+            "p99": 1.84599995613098
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.281,
+            "p95": 1.685,
+            "p99": 1.89
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 89,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 400,
+          "mode": "frozen",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.25699996948242,
+            "p95": 1.54999995231628,
+            "p99": 1.84200000762939
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.276,
+            "p95": 1.675,
+            "p99": 1.898
+          },
+          "run": 2
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 74,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 0,
+          "mode": "plain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.067999958992,
+            "p95": 1.34500002861023,
+            "p99": 1.63499999046326
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.084,
+            "p95": 1.367,
+            "p99": 1.648
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 74,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 0,
+          "mode": "plain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 1.07000005245209,
+            "p95": 1.40799999237061,
+            "p99": 1.77600002288818
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 1.087,
+            "p95": 1.421,
+            "p99": 1.789
+          },
+          "run": 2
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 74,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 0.968999981880188,
+            "p95": 1.27900004386902,
+            "p99": 1.69400000572205
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 0.987,
+            "p95": 1.301,
+            "p99": 1.714
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 74,
+          "economy_surface": false,
+          "grid": 128,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 2400,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 2400,
+            "p50": 0.970000028610229,
+            "p95": 1.24500000476837,
+            "p99": 1.55900001525879
+          },
+          "wall_ms": {
+            "n": 2400,
+            "p50": 0.987,
+            "p95": 1.263,
+            "p99": 1.572
+          },
+          "run": 2
+        }
+      ]
+    },
+    "AMD Radeon(TM) Graphics": {
+      "type": "integrated",
+      "windows_driver": "32.0.13018.6",
+      "vulkan": "1.3.302",
+      "runs": [
+        {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.514,
+            "p95": 0.842,
+            "p99": 0.842
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.026,
+            "p95": 0.425,
+            "p99": 0.789
+          },
+          "resolution": "(1280, 720)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01228,
+            "p95": 0.01692,
+            "p99": 0.02332
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 36.375,
+            "p95": 37.4280014038086,
+            "p99": 37.6870002746582
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 36.749,
+            "p95": 37.842,
+            "p99": 38.039
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.607,
+            "p95": 0.983,
+            "p99": 0.983
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.027,
+            "p95": 0.404,
+            "p99": 0.796
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01224,
+            "p95": 0.01692,
+            "p99": 0.02456
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 54.4459991455078,
+            "p95": 56.9879989624023,
+            "p99": 58.0359992980957
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 54.816,
+            "p95": 57.388,
+            "p99": 58.472
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.578,
+            "p95": 1.042,
+            "p99": 1.042
+          },
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.027,
+            "p95": 0.433,
+            "p99": 0.803
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01232,
+            "p95": 0.01656,
+            "p99": 0.02828
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 54.3540000915527,
+            "p95": 56.8370018005371,
+            "p99": 56.9949989318848
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 54.781,
+            "p95": 57.273,
+            "p99": 57.417
+          },
+          "run": 2
+        },
+        {
+          "contact_frame_cpu_ms": {
+            "n": 18,
+            "p50": 0.635,
+            "p95": 0.948,
+            "p99": 0.948
+          },
+          "draw_calls": 75,
+          "economy_surface": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "core",
+          "physics_cpu_ms": {
+            "n": 360,
+            "p50": 0.029,
+            "p95": 0.448,
+            "p99": 0.817
+          },
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {
+            "n": 359,
+            "p50": 0.01236,
+            "p95": 0.01676,
+            "p99": 0.02488
+          },
+          "tiles_uploaded": 66,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 69.1600036621094,
+            "p95": 71.9550018310547,
+            "p99": 72.1129989624023
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 69.643,
+            "p95": 72.397,
+            "p99": 72.548
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "plain",
+          "physics_cpu_ms": {},
+          "resolution": "(1280, 720)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 33.4900016784668,
+            "p95": 34.0610008239746,
+            "p99": 34.2309989929199
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 33.853,
+            "p95": 34.445,
+            "p99": 34.645
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "plain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 48.6469993591309,
+            "p95": 49.7680015563965,
+            "p99": 50.1040000915527
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 49.035,
+            "p95": 50.153,
+            "p99": 50.524
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "plain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 48.6990013122559,
+            "p95": 49.9640007019043,
+            "p99": 50.2470016479492
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 49.084,
+            "p95": 50.32,
+            "p99": 50.687
+          },
+          "run": 2
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": false,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "plain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 52.4029998779297,
+            "p95": 52.7669982910156,
+            "p99": 53.0769996643066
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 52.805,
+            "p95": 53.187,
+            "p99": 53.551
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "physics_cpu_ms": {},
+          "resolution": "(1280, 720)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 31.5330009460449,
+            "p95": 32.3810005187988,
+            "p99": 32.443000793457
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 31.899,
+            "p95": 32.735,
+            "p99": 32.829
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 45.3610000610352,
+            "p95": 47.2690010070801,
+            "p99": 47.4389991760254
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 45.754,
+            "p95": 47.68,
+            "p99": 47.824
+          },
+          "run": 1
+        },
+        {
+          "contact_frame_cpu_ms": {},
+          "draw_calls": 75,
+          "economy_surface": true,
+          "grid": 64,
+          "mirror_refreshes": 0,
+          "mode": "terrain",
+          "physics_cpu_ms": {},
+          "resolution": "(1920, 1080)",
+          "samples": 360,
+          "solver_gpu_ms": {},
+          "tiles_uploaded": 0,
+          "viewport_gpu_ms": {
+            "n": 360,
+            "p50": 45.3219985961914,
+            "p95": 47.2019996643066,
+            "p99": 47.4469985961914
+          },
+          "wall_ms": {
+            "n": 360,
+            "p50": 45.719,
+            "p95": 47.612,
+            "p99": 47.803
+          },
+          "run": 2
+        }
+      ]
+    }
+  }
+}

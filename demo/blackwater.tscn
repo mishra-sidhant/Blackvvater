@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="blackwater.gd" id="1"]
+[ext_resource type="Script" path="../addons/mire/mire.gd" id="2"]
+[ext_resource type="Texture2D" path="art/basin.png" id="3"]
+
+[node name="Blackwater" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Mire" type="Node3D" parent="."]
+script = ExtResource("2")
+elevation_map = ExtResource("3")
+draw_surroundings = true

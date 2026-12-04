@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://demo/cut_bank.gd" id="1"]
+[ext_resource type="Script" path="res://addons/mire/mire.gd" id="2"]
+[ext_resource type="Texture2D" path="res://demo/art/bank_bed.png" id="3"]
+[ext_resource type="Texture2D" path="res://demo/art/bank_water.png" id="4"]
+
+[node name="CutTheBank" type="Node3D"]
+script = ExtResource("1")
+auto_tier = false
+
+[node name="Mire" type="Node3D" parent="."]
+script = ExtResource("2")
+elevation_map = ExtResource("3")
+initial_water_mask = ExtResource("4")
+draw_surroundings = true
+economy_surface = true
+water_resolution = 64
+duckweed = 0.40
+ground_collision = true

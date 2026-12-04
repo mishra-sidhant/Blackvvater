@@ -1,0 +1,66 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0) uniform sampler2D basin;
+layout(set=0,binding=1) uniform sampler2D relief;
+layout(set=0,binding=2) uniform sampler2D fluid;
+layout(rgba16f,set=0,binding=3) uniform writeonly image2D land_out;
+layout(rgba16f,set=0,binding=4) uniform writeonly image2D water_out;
+layout(std430,set=0,binding=5) readonly buffer Events { vec4 rings[6]; };
+layout(push_constant,std430) uniform Params {
+	ivec4 job;  // pass, first x, first y, animate rings
+	vec4 terrain; // map span, elevation min, elevation max, water datum
+	vec4 time; // optical clock in seconds
+} pc;
+const float span=10.24;
+
+vec2 soil_at(vec2 uv) {
+	vec2 rg=textureLod(basin,(uv-0.5)*span/pc.terrain.x+0.5,0.0).rg;
+	vec2 track=textureLod(relief,uv,0.0).rg;
+	return vec2(mix(pc.terrain.y,pc.terrain.z,dot(rg,vec2(256,1))/257.0)+track.x-pc.terrain.w,track.y);
+}
+float wave(vec2 uv,float fallback) {
+	vec4 w=textureLod(fluid,uv,0.0);
+	return mix(fallback,w.r/max(w.a,0.001),smoothstep(0.03,0.30,w.a));
+}
+vec2 ripples(vec2 p) {
+	vec2 n=vec2(0);
+	for (int k=0;k<6;k++) {
+		float age=pc.time.x-rings[k].z;
+		if (age<0.0 || age>=2.2) continue;
+		vec2 d=p-rings[k].xy;
+		float rr=dot(d,d),front=age*0.47-0.035;
+		float a=max(0.0,front-0.18),b=max(0.0,front+0.18);
+		if (rr<a*a || rr>b*b) continue;
+		float r=sqrt(rr),phase=r-age*0.47,t=(phase+0.035)/0.072;
+		n+=d/max(r,0.012)*sin(phase*(119.0+phase*72.0))*exp(-t*t-age*1.15)*rings[k].w*0.17*smoothstep(0.0,0.10,age);
+	}
+	return n;
+}
+void main() {
+	ivec2 i=ivec2(gl_GlobalInvocationID.xy)+pc.job.yz;
+	if (pc.job.x==0) {
+		ivec2 size=imageSize(land_out);
+		if (any(greaterThanEqual(i,size))) return;
+		vec2 uv=(vec2(i)+0.5)/vec2(size),e=vec2(1.0/float(size.x),0);
+		vec2 soil=soil_at(uv);
+		vec2 grad=vec2(soil_at(uv+e).x-soil_at(uv-e).x,soil_at(uv+e.yx).x-soil_at(uv-e.yx).x)/(2.0*span*e.x);
+		imageStore(land_out,i,vec4(clamp(grad,-4.0,4.0),soil));
+		return;
+	}
+	ivec2 size=imageSize(water_out);
+	if (any(greaterThanEqual(i,size))) return;
+	vec2 uv=(vec2(i)+0.5)/vec2(size);
+	vec4 field=textureLod(fluid,uv,0.0);
+	vec2 normal=vec2(0);
+	if (field.a>0.001) {
+		float offset=field.r/max(0.001,field.a);
+		vec2 e=vec2(0.72/float(textureSize(fluid,0).x),0);
+		normal=vec2(wave(uv+e,offset)-wave(uv-e,offset),wave(uv+e.yx,offset)-wave(uv-e.yx,offset))/(2.0*span*e.x);
+		normal=clamp(normal,-0.8,0.8)*smoothstep(0.002,0.012,field.g);
+		if (pc.job.w!=0) normal+=ripples((uv-0.5)*span)*0.82;
+	}
+	// Fractional wet coverage is for decoding elevation. Water depth, in metres,
+	// determines whether a film covers the bed along a flooded rut.
+	float film=smoothstep(0.00015,0.003,field.g);
+	imageStore(water_out,i,vec4(normal,field.r/max(0.001,field.a)*film,film));
+}
